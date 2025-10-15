@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>Baroque</title>
+
+        <!-- Bootstrap CSS -->
+        <link
+            href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css"
+            rel="stylesheet"
+            crossorigin="anonymous"
+        />
+
+        <!-- Bootstrap Icons -->
+        <link
+            rel="stylesheet"
+            href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"
+        />
+
+        <!-- Custom CSS -->
+        <link rel="stylesheet" href="style.css" />
+
+        <!-- Favicon -->
+        <link rel="icon" type="image/png" href="Title Logo.png" />
+    </head>
+
+    <body>
+        <!-- Header Section -->
+
+    <section class="header">
+      <!-- Top Bar -->
+      <div class="top-bar">
+        <marquee behavior="scroll" direction="left">
+          Welcome to Baroque — Your Fashion Destination
+        </marquee>
+      </div>
+  <!-- Navigation Bar -->
+      <div class="navbar">
+        <!-- Menu Icon -->
+        <div class="menu-icon">
+          <span
+            data-bs-toggle="offcanvas"
+            href="#offcanvasExample"
+            aria-controls="offcanvasExample"
+          >
+            <svg
+              aria-hidden="true"
+              fill="none"
+              focusable="false"
+              width="24"
+              class="header__nav-icon icon icon-hamburger"
+              viewBox="0 0 24 24"
+              s
+            >
+              <path
+                d="M1 19h22M1 12h22M1 5h22"
+                stroke="currentColor"
+                stroke-width="1.5"
+                stroke-linecap="square"
+              ></path>
+            </svg>
+          </span>
+        </div>
+
+        <!-- Logo -->
+        <div class="logo">
+          <a href="/Home/Index.html"><img src="Logo.png" alt="Baroque Logo" /></a>
+        </div>
+
+        <!-- Action Icons -->
+        <div>
+          <!-- dropdown -->
+          <span>
+            Pakistan</span>
+          <svg aria-hidden="true" focusable="false" fill="none" width="10" class="icon icon-chevron-down" viewBox="0 0 10 10">
+            <path d="m1 3 4 4 4-4" stroke="currentColor" stroke-linecap="square"></path>
+          </svg>
+          <!-- person -->
+          <a href="#"
+            ><svg
+              aria-hidden="true"
+              fill="none"
+              focusable="false"
+              width="24"
+              class="header__nav-icon icon icon-account"
+              viewBox="0 0 24 24"
+            >
+              <path
+                d="M16.125 8.75c-.184 2.478-2.063 4.5-4.125 4.5s-3.944-2.021-4.125-4.5c-.187-2.578 1.64-4.5 4.125-4.5 2.484 0 4.313 1.969 4.125 4.5Z"
+                stroke="currentColor"
+                stroke-width="1.5"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              ></path>
+              <path
+                d="M3.017 20.747C3.783 16.5 7.922 14.25 12 14.25s8.217 2.25 8.984 6.497"
+                stroke="currentColor"
+                stroke-width="1.5"
+                stroke-miterlimit="10"
+              ></path></svg></a>
+              <!-- serch -->
+          <span
+            data-bs-toggle="collapse"
+            href="#collapseExample"
+            style="cursor: pointer"
+          >
+           <svg aria-hidden="true" fill="none" focusable="false" width="24" class="header__nav-icon icon icon-search" viewBox="0 0 24 24">
+          <path d="M10.364 3a7.364 7.364 0 1 0 0 14.727 7.364 7.364 0 0 0 0-14.727Z" stroke="currentColor" stroke-width="1.5" stroke-miterlimit="10"></path>
+          <path d="M15.857 15.858 21 21.001" stroke="currentColor" stroke-width="1.5" stroke-miterlimit="10" stroke-linecap="round"></path>
+          </svg>
+          </span>
+          <!-- cart -->
+            <!-- Cart Icon Trigger -->
+            <a 
+              data-bs-toggle="offcanvas" 
+              data-bs-target="#offcanvasRight" 
+              aria-controls="offcanvasRight"
+              href="#"
+            >
+              <svg aria-hidden="true" fill="none" focusable="false" width="24" class="header__nav-icon icon icon-cart" viewBox="0 0 24 24">
+                <path d="M10 7h13l-4 9H7.5L5 3H1" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path>
+                <circle cx="9" cy="20" r="1" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></circle>
+                <circle cx="17" cy="20" r="1" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></circle>
+              </svg>
+            </a>
+            <!-- Alert Container -->
+            <div id="alertContainer" style="position: fixed; top: 20px; right: 20px; z-index: 9999;"></div>
+            <!-- Offcanvas Panel -->
+            <div class="offcanvas offcanvas-end" tabindex="-1" id="offcanvasRight" aria-labelledby="offcanvasRightLabel">
+              <div class="offcanvas-header border-bottom">
+                <h5 id="offcanvasRightLabel" class="fw-bold">Your Cart</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+              </div>
+
+              <div class="offcanvas-body d-flex flex-column justify-content-between">
+                <!-- Cart Items -->
+                <div id="cartItemsContainer" class="cart-items"></div>
+
+                <!-- Footer Section -->
+                <div class="mt-3 border-top pt-3">
+                  <p class="text-center small text-muted mb-2">Taxes and shipping calculated at checkout</p>
+                  <button class="btn41-42 btn-41 mb-2">VIEW CART</button>
+                  <button class="btn41-42 btn-41">
+                    CHECKOUT • PKR <span id="cartTotal">0.00</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+          <!-- heart -->
+          <a href="#"><svg aria-hidden="true" focusable="false" fill="none" stroke-width="1.5" width="24" class="" viewBox="0 0 24 24">
+            <path clip-rule="evenodd" d="m12 21.844-9.588-10a5.672 5.672 0 0 1-1.063-6.551v0a5.673 5.673 0 0 1 9.085-1.474L12 5.384l1.566-1.565a5.673 5.673 0 0 1 9.085 1.474v0a5.673 5.673 0 0 1-1.062 6.548L12 21.844Z" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"></path>
+          </svg></a>
+        </div>
+      </div>
+      <div class="collapse" id="collapseExample">
+        <div class="card card-body">
+          <i class="fa-solid fa-magnifying-glass"></i>
+          <input type="text" placeholder="SEARCH FOR..." />
+        </div>
+      </div>
+
+      <!-- hamburger menu -->
+      <div
+        class="offcanvas offcanvas-start"
+        tabindex="-1"
+        id="offcanvasExample"
+        aria-labelledby="offcanvasExampleLabel"
+      >
+        <div class="offcanvas-header">
+          <span></span>
+          <button
+            type="button"
+            class="btn-close"
+            data-bs-dismiss="offcanvas"
+            aria-label="Close"
+          ></button>
+        </div>
+        <div class="offcanvas-body">
+          <ul class="navbar-nav justify-content-end flex-grow-1 pe-3">
+            <li class="nav-item">
+              <a class="nav-link" href="#"><span>SPECIAL PRICES</span></a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="#">UNSTITCHED</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="#">STITCHED</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="#">READY TO WEAR</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="#">ESSENTIALS</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="#">CHANTELLE</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="#">EID LAWN</a>
+            </li>
+          </ul>
+          <div class="social-icons">
+            <a href="#" class="uper"><i class="bi bi-facebook"></i></a>
+            <a href="#" class="uper"><i class="bi bi-instagram"></i></a>
+            <a href="#" class="uper"><i class="bi bi-tiktok"></i></a>
+            <a href="#" class="uper"><i class="bi bi-snapchat"></i></a>
+            <a href="#" class="uper"><i class="bi bi-whatsapp"></i></a>
+            <a href="#" class="uper"><i class="bi bi-youtube"></i></a>
+          </div>
+          <hr>
+          <div class="country">
+              <span>
+            Pakistan</span>
+          <svg aria-hidden="true" focusable="false" fill="none" width="10" class="icon icon-chevron-down" viewBox="0 0 10 10">
+            <path d="m1 3 4 4 4-4" stroke="currentColor" stroke-linecap="square"></path>
+          </svg> 
+          </div>
+        </div>
+      </div>
+    </section>
+
+   <!-- Title Section -->
+    <section class="title-section">
+        <h1>UNSTITCHED</h1>
+        <ul class="category-tabs">
+            <li class="active"><a href="#">Formal</a></li>
+            <li><a href="#">Summer</a></li>
+            <li><a href="#">Velvet</a></li>
+            <li><a href="#">Winter</a></li>
+        </ul>
+    </section>
+
+    <!-- Products Controls -->
+    <div class="products-controls">
+        <div class="view-grid">
+            <i class="bi bi-grid-fill"></i>
+            <i class="bi bi-grid-3x3-gap-fill active"></i>
+            <i class="bi bi-list"></i>
+        </div>
+        <div class="product-count">224 PRODUCTS</div>
+        <div class="sort-by">
+            <span>
+                SORT BY
+                <i class="bi bi-chevron-down"></i>
+            </span>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="main-content">
+        <!-- Sidebar Filters -->
+        <aside class="sidebar">
+            <div class="filter-group">
+                <div class="filter-header">
+                    <span>Availability</span>
+                    <i class="bi bi-chevron-down"></i>
+                </div>
+            </div>
+            <div class="filter-group">
+                <div class="filter-header">
+                    <span>Price</span>
+                    <i class="bi bi-chevron-down"></i>
+                </div>
+            </div>
+            <div class="filter-group">
+                <div class="filter-header">
+                    <span>Type</span>
+                    <i class="bi bi-chevron-down"></i>
+                </div>
+            </div>
+            <div class="filter-group">
+                <div class="filter-header">
+                    <span>FABRIC</span>
+                    <i class="bi bi-chevron-down"></i>
+                </div>
+            </div>
+            <div class="filter-group">
+                <div class="filter-header">
+                    <span>SIZE</span>
+                    <i class="bi bi-chevron-down"></i>
+                </div>
+            </div>
+            <div class="filter-group">
+                <div class="filter-header">
+                    <span>PICEES</span>
+                    <i class="bi bi-chevron-down"></i>
+                </div>
+            </div>
+            <div class="filter-group">
+                <div class="filter-header">
+                    <span>PRODUCT STYLE</span>
+                    <i class="bi bi-chevron-down"></i>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Products Grid -->
+        <div class="products-grid" id="productsGrid">
+            <!-- Products will be generated here -->
+        </div>
+    </div>   
+
+
+
+
+
+        <!-- Bootstrap JS -->
+        <script
+            src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"
+            crossorigin="anonymous"
+        ></script>
+        <script src="product.js"></script>
+        <script src="./script.js"></script>
+    </body>
+</html>
